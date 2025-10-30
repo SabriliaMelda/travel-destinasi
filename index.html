@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav class="navbar">
+        <span class="hamburger-btn material-symbols-rounded">Menu</span>
+        <a href="about.html" class="logo">
+          <img src="img/logo.jpg" alt="logo">
+          <h2>Zin Travel</h2>
+        </a>
+        <ul class="links">
+          <span class="close-btn material-symbols-rounded">close</span>
+          <li><a href="index.html">Home</a></li>
+			    <div class="dropdown">
+			      <button class="dropbtn">Wisata</button>
+			      <div class="dropdown-content">
+			        <a href="destinasi-banten.html">Banten</a>
+			        <a href="destinasi-jakarta.html">Jakarta</a>
+			        <a href="destinasi-jabar.html">Jawa Barat</a>
+			        <a href="destinasi-jateng.html">Jawa Tengah</a>
+			        <a href="destinasi-jogja.html">Yogyakarta</a>
+			        <a href="destinasi-jatim.html">Jawa Timur</a>
+            </div>
+          </div>
+        </ul>
+        <button class="cart-btn">Buy Ticket</button>
+        <button id="login-btn" class="login-btn">LOG IN</button>
+      </nav>
+    </header>
+  </div>
+
+<!-- Pembelian -->
+<div class="blur-bg-overlay2"></div>
+<div class="purchase-popup">
+  <span class="close-btn2 material-symbols-rounded">close</span>
+  <div class="purchase-box">
+    <div class="purchase-details">
+    </div>
+    <div class="purchase-content">
+      <h2>Pembelian Tiket Wisata</h2>
+      <form id="purchaseForm" onsubmit="return validateAndSubmit()">
+        <div class="input-purchase">
+          <input type="text" name="nama-Lengkap" required>
+          <label>Nama Lengkap</label>
+        </div>
+        <div class="input-purchase">
+          <input type="text" id="datepicker" required>
+          <label for="tanggal-keberangkatan">Tanggal Keberangkatan</label>
+        </div>
+        <div class="ticket-container">
+          <div class="ticket-class">
+            <label for="ticketType">Destinasi</label>
+            <select id="ticketType" name="destinasi" required>
+              <option value="banten">Banten</option>
+              <option value="jakarta">Jakarta</option>
+              <option value="jabar">Jawa Barat</option>
+              <option value="jateng">Jawa Tengah</option>
+              <option value="jatim">Jawa Timur</option>
+              <option value="jogja">Yogyakarta</option>
+            </select>
+          </div>
+        </div>
+        <div class="ticket-container">
+          <div class="ticket-class">
+            <label for="ticketType">Payment</label>
+            <select id="ticketType" name="payment" required>
+              <option value="visa">Visa</option>
+              <option value="mcard">Master Card</option>
+              <option value="paypal">Paypal</option>
+            </select>
+          </div>
+        </div>
+        <div class="ticket-container">
+          <div class="ticket-class">
+            <label for="ticketType">Ticket</label>
+            <select id="ticketType" name="ticketType" required>
+              <option value="economy">Economy</option>
+              <option value="business">Business</option>
+              <option value="firstClass">First Class</option>
+            </select>
+          </div>
+        </div>
+        <div class="price-label">
+          <label for="totalPrice">Total Price:</label>
+          <span id="totalPrice">0</span>
+        </div>
+        <button class="buy-button" type="submit">Buy</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Login / Register -->
+
+<div class="blur-bg-overlay"></div>
+<div class="form-popup">
+  <span class="close-btn material-symbols-rounded">close</span>
+  <div class="form-box login">
+    <div class="form-details">
+    </div>
+    <div class="form-content">
+      <h2>LOGIN</h2>
+      <form id="loginForm" action="php/login.php" method="post">
+        <div class="input-field">
+          <input type="text" id="username" name="username" required>
+          <label>Username</label>
+        </div>
+        <div class="input-field">
+          <input type="password" id="password" name="password" required>
+          <label>Password</label>
+        </div>
+        <button type="submit" id="loginBtn">Log In</button>
+      </form>
+      <div class="bottom-link">
+        Don't have an account?
+        <a href="#" id="signup-link">Signup</a>
+      </div>
+    </div>
+  </div>
+  <div class="form-box signup">
+    <div class="form-details">
+    </div>
+    <div class="form-content">
+      <h2>SIGNUP</h2>
+      <form id="signupForm" action="php/signup.php" method="post">
+        <div class="input-field">
+          <input type="text" id="username" name="username" required>
+          <label>Enter your Username</label>
+        </div>
+        <div class="input-field">
+          <input type="password" id="password" name="password" required>
+          <label>Create password</label>
+        </div>
+        <button type="submit" onclick="submitForm()">Sign Up</button>
+      </form>
+      <div class="bottom-link">
+        Already have an account?
+        <a href="#" id="login-link">Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+        <div class="footer-left">
+            <h3>Payment Method</h3>
+            <div class="credit-cards">
+                <img src="img/visa.jpg" alt="">
+                <img src="img/mcard.jpg" alt="">
+                <img src="img/pp.jpg" alt="">
+            </div>
+            <p class="footer-copyright">ZayanSyntax</p>
+        </div>
+
+        <div class="footer-center">
+            <div>
+                <p><span>Indonesia</span> DKI Jakarta, Ciracas</p>
+            </div>
+            <div>
+                <p>+62 813 1177 6504</p>
+            </div>
+            <div>
+                <p><a href="#">wiqolby@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-right">
+            <p class="footer-about">
+                <span>About</span>
+                Hanya aku yang mengerti diriku sendiri</p>
+
+            <div class="footer-media">
+                <a href="our_doc/office.html"><img src="img/qissin.jpg" class="qissin" width="100px"></a>
+                <a href="our_doc/office.html"><img src="img/diki.jpg" class="dicki" width="100px"></a>
+                <a href="our_doc/office.html"><img src="img/patan.jpg" class="fathan" width="100px"></a>
+                <a href="our_doc/office.html"><img src="img/sabrilia.jpg" class="sabrilia" width="100px"></a>
+            </div>
+        </div>
+
+    </footer>
+
+<!-- JS -->
+  <script  src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

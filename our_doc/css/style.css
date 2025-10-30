@@ -1,0 +1,128 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+h2 {
+    text-align: center;
+}
+
+.developer-profile {
+    text-align: center;
+}
+
+.profile-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: 20px;
+}
+
+.profile-card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    width: 250px; /* Tetapkan lebar card */
+    height: 350px; /* Tetapkan tinggi card */
+    margin: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    border-radius: 15px; /* Perbesar radius border */
+    overflow: hidden;
+    padding: 15px; /* Tambahkan padding */
+}
+
+.profile-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    background-color: #fff;
+    object-fit: cover;
+    max-width: 150px; /* Tetapkan lebar maksimum gambar */
+    max-height: 150px; /* Tetapkan tinggi maksimum gambar */
+}
+
+.profile-card h1 {
+    margin: 15px 0;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.profile-card p.title {
+    color: grey;
+    font-size: 18px;
+}
+
+.profile-card p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.profile-card .social-icons {
+    margin: 10px 0;
+}
+
+.profile-card a {
+    text-decoration: none;
+    font-size: 22px;
+    color: black;
+    margin: 0 5px;
+}
+
+.profile-card button {
+    border: none;
+    outline: 0;
+    display: inline-block;
+    padding: 8px;
+    color: white;
+    background-color: #000;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    font-size: 18px;
+    border-radius: 0 0 8px 8px;
+}
+
+.profile-card button:hover, .profile-card a:hover {
+    opacity: 0.7;
+}
+
+@media only screen and (max-width: 600px) {
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Tambahkan CSS ini di bagian akhir file CSS kamu */
+
+/* Dark mode */
+body.dark-mode {
+    background-color: #333; /* Ganti dengan warna yang lebih lembut jika diperlukan */
+    color: #f0f0f0; /* Ganti dengan warna teks yang sesuai */
+}
+
+.profile-card.dark-mode {
+    background-color: #464646; /* Ganti dengan warna yang lebih lembut jika diperlukan */
+    color: #f0f0f0; /* Ganti dengan warna teks yang sesuai */
+    border: 2px solid #888; /* Ganti dengan warna border yang sesuai */
+}
+
+.profile-card.dark-mode .social-icons a {
+    color: #f0f0f0; /* Ganti dengan warna ikon sosial yang sesuai */
+}
+
+/* Back button */
+.back-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #f0f0f0; /* Ganti dengan warna teks yang sesuai */
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.back-button:hover {
+    opacity: 0.7;
+}
